@@ -1,11 +1,11 @@
 
-#> random_mob_sizes:v1.3.7/load/confirm_load
+#> random_mob_sizes:v1.3.8/load/confirm_load
 #
-# @within	random_mob_sizes:v1.3.7/load/secondary
+# @within	random_mob_sizes:v1.3.8/load/secondary
 #
 
 # Confirm load
-tellraw @a[tag=convention.debug] {"text":"[Loaded RandomMobSizes v1.3.7]","color":"green"}
+tellraw @a[tag=convention.debug] {"text":"[Loaded RandomMobSizes v1.3.8]","color":"green"}
 scoreboard players set #random_mob_sizes.loaded load.status 1
 
 # Scoreboard objectives and tellraws for default config values
