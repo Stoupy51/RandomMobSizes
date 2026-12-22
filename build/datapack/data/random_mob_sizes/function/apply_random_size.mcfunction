@@ -9,7 +9,8 @@
 # Retrieve mob's entity type
 tag @s add random_mob_sizes.temp
 data modify storage random_mob_sizes:macro entity_type set value ""
-execute at @s summon interaction run function random_mob_sizes:get_entity_type
+execute at @s summon item_display run function random_mob_sizes:get_entity_type
+execute on vehicle run data modify storage random_mob_sizes:macro entity_type set from entity @s Passengers[{Tags:["random_mob_sizes.temp"]}].id
 tag @s remove random_mob_sizes.temp
 
 # Retrieve mob's individual config if it exists (otherwise use global config)

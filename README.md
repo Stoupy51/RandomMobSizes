@@ -23,7 +23,7 @@ Run the helper command to configure the pack:
 
 What you can configure (from the in-game helper):
 
-- 📏 Value range for sizes: 0.0625 – 16.0
+- 📏 Value range for sizes: 0.0625 to 16.0
 - 🌐 Default global range: min_size = 0.75, max_size = 1.25
 - ❤️ Health scaling toggle: whether mob health scales with their size (enabled by default)
 - 🏃 Speed scaling toggle: whether mob movement speed scales with their size (disabled by default)
@@ -63,7 +63,20 @@ Mobs concerned by the datapack are:
 
 Meaning modded mobs can be concerned! 🎯
 
-If you want to revert all loaded entities to their original size, you can type `/execute as @e run attribute @s scale base reset`.
+## Reset a mob's size 🔄
+
+The datapack resizes each mob once and marks it with the `random_mob_sizes.checked` tag. These commands put every loaded mob back to its normal size:
+
+```
+/execute as @e[tag=random_mob_sizes.checked] run attribute @s minecraft:scale base reset
+/execute as @e[tag=random_mob_sizes.checked] run attribute @s minecraft:max_health modifier remove random_mob_sizes:health_scale
+/execute as @e[tag=random_mob_sizes.checked] run attribute @s minecraft:movement_speed modifier remove random_mob_sizes:speed_scale
+/execute as @e[tag=random_mob_sizes.checked] run attribute @s minecraft:attack_damage modifier remove random_mob_sizes:damage_scale
+```
+
+- 🎯 For one mob only, stand next to it and write `@e[tag=random_mob_sizes.checked,limit=1,sort=nearest]` instead of `@e[tag=random_mob_sizes.checked]`.
+- 🕰️ On Minecraft 1.21.2 and 1.21.3, write `base set 1` instead of `base reset`.
+- 🎲 A reset mob keeps its tag, so it stays at its normal size. To give the closest one a new random size, run the commands above, then `/tag @e[tag=random_mob_sizes.checked,limit=1,sort=nearest] remove random_mob_sizes.checked`.
 
 ![Promotional image](https://raw.githubusercontent.com/Stoupy51/RandomMobSizes/refs/heads/main/assets/promo_1.jpg)
 
