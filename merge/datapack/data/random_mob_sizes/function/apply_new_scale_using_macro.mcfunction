@@ -2,9 +2,11 @@
 # Apply scale
 $attribute @s scale base set $(scale)
 
-# Apply health scale if enabled
+# Apply health scale if enabled (health is read first, since a lower maximum clamps it)
+execute store result score #health random_mob_sizes.sizes run data get entity @s Health 1000
 $execute if data storage random_mob_sizes:temp mob_config{health_scale:true} run attribute @s minecraft:max_health modifier add random_mob_sizes:health_scale $(scale_minus_one) add_multiplied_base
-execute if data storage random_mob_sizes:temp mob_config{health_scale:true} store result entity @s Health float 1000 run data get entity @s Health
+$execute store result storage random_mob_sizes:temp health double $(scale) run scoreboard players get #health random_mob_sizes.sizes
+execute if data storage random_mob_sizes:temp mob_config{health_scale:true} store result entity @s Health float 0.001 run data get storage random_mob_sizes:temp health
 
 # Apply speed scale if enabled
 $execute if data storage random_mob_sizes:temp mob_config{speed_scale:true} run attribute @s minecraft:movement_speed modifier add random_mob_sizes:speed_scale $(scale_minus_one) add_multiplied_base
